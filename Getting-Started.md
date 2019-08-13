@@ -37,3 +37,22 @@ The results should be
   42)
 ```
 In the Z3 SMT solver, there are three possible outcomes, namely `SAT`, `UNSAT`, and `UNKNOWN`. Should an input return an output, as above (which is actually a `model`), with clearly defined variables and their values, then the input is `SAT`, or `SATISFIABLE`, and Z3 has returned a `model` detailing what the input should be to be satisfiable.
+
+Again, with another example, 
+
+```
+./bin/z3_scilexp_parser -libdir src/stdlib tests/eval/exp/good/option.scilexp 
+```
+
+is `SATISFIABLE`, and returns
+
+```
+(define-fun y () Int
+  12)
+(define-fun a () Int
+  12)
+(define-fun x () Int
+  12)
+(define-fun t () Bool
+  true)
+```
