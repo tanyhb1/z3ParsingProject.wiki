@@ -36,4 +36,4 @@ The results should be
 (define-fun x () Int
   42)
 ```
-In the Z3 SMT solver, there are three possible outcomes, namely `SAT`, `UNSAT`, and `UNKNOWN`. Should an input return an output, as above, with clearly defined variables and their values, then the input is `SAT`, or `SATISFIABLE`, and Z3 has returned a `model` detailing what the input should be to be satisfiable.
+In the Z3 SMT solver, there are three possible outcomes, namely `SAT`, `UNSAT`, and `UNKNOWN`. Should an input return an output, as above (which is actually a `model`), with clearly defined variables and their values, then the input is `SAT`, or `SATISFIABLE`, and Z3 has returned a `model` detailing what the input should be to be satisfiable.
