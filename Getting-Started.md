@@ -3,7 +3,7 @@ This project, while nested within the Scilla folder, has been sufficiently decou
 
 Because it requires several dependencies to be built using `dune`, within the root directory, there will be several `.opam` files such as `scilla_cpp_deps.opam`. Furthermore, several libraries are made "publicly" available, so that `src/z3lib` and `src/z3runners` can use them as dependencies. Other than that, this is a vanilla Scilla installation.
 
-Eventually, z3ParsingProject will be completely separate from Scilla.
+Eventually, z3ParsingProject will be completely separate from Scilla. For now, because of issues with decoupling, the contract parser is faulty, and so presented here is a `.scilexp` parser that deals with a subset of the contract code.
 
 ## Building the Project
 
