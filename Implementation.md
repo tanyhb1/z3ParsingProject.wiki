@@ -2,7 +2,7 @@
 
 ### Syntactic Encoding
 
-Scilla code is encoded to Z3 statements via use of an intermediary encoding. Firstly, we encode
+Scilla code is parsed to Z3 statements via use of an intermediary encoding. Firstly, we encode
 ```
 type z3Literal =
   | String of string
