@@ -1,1 +1,0 @@
-This project, while nested within the Scilla root directory, has been sufficiently decoupled so as to exist only in two separate folders, _z3lib_ and _z3runners_
