@@ -25,3 +25,14 @@ Once the project has built, try the following to test installation, making sure 
 ```
 ./bin/z3_scilexp_parser -libdir src/stdlib tests/eval/exp/good/let.scilexp
 ```
+
+The results should be 
+
+```
+(define-fun a () Int
+  42)
+(define-fun y () Int
+  42)
+(define-fun x () Int
+  42)
+```
