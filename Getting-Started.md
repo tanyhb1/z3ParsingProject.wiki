@@ -9,22 +9,18 @@ Eventually, z3ParsingProject will be completely separate from Scilla.
 
 To build the project, make sure that Scilla has been installed before on the system. Next, install `z3` as a  dependency using `opam`. Then, run `make clean; make` from the root folder. 
 
-Once the project has built, try the following to test installation:
+Once the project has built, try the following to test installation, making sure to execute from the project root:
 ### Evaluating a standalone closed expression:
 ```
 ./bin/eval-runner -libdir src/stdlib tests/eval/exp/good/let.scilexp
 ```
 ### Type-checking a contract
 
-From the project root, execute
-
 ```
 ./bin/scilla-checker -libdir src/stdlib tests/contracts/auction.scilla
 ```
 
 ### Verifying with Z3 SMT solver
-
-From the project root, execute
 
 ```
 ./bin/z3_scilexp_parser -libdir src/stdlib tests/eval/exp/good/let.scilexp
