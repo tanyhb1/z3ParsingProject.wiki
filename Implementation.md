@@ -39,7 +39,9 @@ type z3Map =
   | KV of (z3Literal * z3Literal) list
   | TypesKV of typ * typ
 ```
-Now, we can construct a Z3 statement. Essentially, these statements can then be sent, using the Z3-OCaml bindings (documentation available here: https://z3prover.github.io/api/html/ml/Z3.html), to the Z3 SMT solver itself.
+Now, we can construct a Z3 statement. Then, these statements can be sent, using the Z3-OCaml bindings (documentation available here: https://z3prover.github.io/api/html/ml/Z3.html), to the Z3 SMT solver itself.
+
+Below is the (enclosed) definition of `z3Statements`.
 ```
 type z3Statements =
   | StringStmt of string * z3Literal
@@ -52,3 +54,4 @@ type z3Statements =
   | MapStmt of string * z3Map * z3Map
 
 ```
+So far, basic functionality is available. For instance, primitive datatypes like strings, ints, maps, along with builtin functions can be parsed. Algebraic datatypes (ADT) such as Lists, Nats, Bools, Options are also available. However, user-defined ADTs and primitive datatypes like BNum, block addresses, have not yet been implemented.
