@@ -25,7 +25,7 @@ type literal =
                CPSMonad.t)
 ```
 
-For now, we are only concerned with inputs that Z3 can understand, namely _strings_, _integers_, and _boolean_ values. So, we define a `type z3Literal` to include only those, as seen below.
+For now, we are only concerned with inputs that Z3 can understand, namely _strings_, _integers_, and _boolean_ values. So, in our library `src/z3lib/Z3ParserIntRep.ml`, we define a new type, `z3Literal` to include only those inputs, as seen below.
 ```
 type z3Literal =
   | String of string
@@ -33,7 +33,7 @@ type z3Literal =
   | Uint of uint_lit
   | Bool of bool
 ```
-
+Maps are particularly tricky, so we encode them as another type `z3Map`. In Scilla, a `map` consists of `mtype * (literal, literal) Hashtbl.t`. The first element, `mtype`, refers to the types of the key-value pair encoded by `map`, while the second element `(literal, literal) Hashtbl.t` is a hashtable containing the key-value pairs. Thus, `z3Map` does the same, but with `z3Literal`s
 ```
 type z3Map =
   | KV of (z3Literal * z3Literal) list
