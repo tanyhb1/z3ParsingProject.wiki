@@ -71,7 +71,7 @@ The variables `a`, `x`, `t`, and `y`, are names given to the expression on the R
 
 These `z3Statements` are then appended on as a list, so when we finish going through the entire `.scilexp`, we have a list of `z3Statements` that can then be converted into a Z3 Solver-friendly format.
 
-### Adding statements to Z3 Solver
+### Translating from `z3Statements` to actual Z3 expressions
 
 Finally, with this list of `z3Statements`, we can parse and represent them in a way that the Z3-OCaml bindings can understand. This is done via `z3unwrap`, a function that takes in `(stmt_list : z3Statements list) (ctx : context)` and returns a list of actual Z3 expressions. 
 
@@ -82,6 +82,8 @@ let y = Z3.Arithmetic.Integer.mk_numeral_i ctx (translate_int_lit_to_int i) in
 let z = Z3.Arithmetic.mk_ge ctx x y in
 let z' = Z3.Arithmetic.mk_le ctx x y in
 let expr = Z3.Boolean.mk_and ctx [z; z'] in
+...
 ```
 
 Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
+
