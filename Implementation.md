@@ -67,4 +67,6 @@ let y = Some {Int32} x in
 y
 ```
 
-The variables `a`, `x`, `t`, and `y`, are names given to the expression on the RHS. Our type `z3Statements` is defined such that the first element (a _string_) refers to the identifier given to the expression. So, for `let a = Int32 12 in ...`, we encode it as an `IntStmt "a" (...)`. Eventually, by resolving the expression, we know that this is `IntStmt "a" 
+The variables `a`, `x`, `t`, and `y`, are names given to the expression on the RHS. Our type `z3Statements` is defined such that the first element (a _string_) refers to the identifier given to the expression. So, for `let a = Int32 12 in ...`, we encode it as an `IntStmt "a" (... exp)`. Eventually, by resolving the subsequent expressions, we know that this is `IntStmt "a" 12`. 
+
+These `z3Statements` are recursively appended on as a list, so when we finish going through the entire `.scilexp`, we have a list of `z3Statements` that can then be converted into a Z3 Solver-friendly format.
