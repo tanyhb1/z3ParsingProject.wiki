@@ -1,15 +1,40 @@
 # Implementation of Z3-Scilla parser
 
-### Syntactic Encoding
+### Intermediate Encoding
 
-Scilla code is parsed to Z3 statements via use of an intermediary encoding. Firstly, we encode
+Scilla code is parsed to Z3 statements by encoding it to statements of an intermediary `type`.  Firstly, we consider an imperative subset of Scilla. Consider the literals used by Scilla's syntax, accessed in `src/lang/base/Syntax.ml`:
+
+```
+type literal =
+  | StringLit of string
+  | IntLit of int_lit
+  | UintLit of uint_lit
+  | BNum of string
+  | ByStrX of Bystrx.t
+  | ByStr of Bystr.t
+  | Msg of (string * literal) list
+  | Map of mtype * (literal, literal) Hashtbl.t
+  | ADTValue of string * typ list * literal list
+  | Clo of (literal -> 
+            (literal, scilla_error list, 
+             uint64 -> ((literal * (string * literal) list) * uint64, scilla_error list * uint64) result) 
+              CPSMonad.t)
+  | TAbs of (typ -> 
+             (literal, scilla_error list, 
+              uint64 -> ((literal * (string * literal) list) * uint64, scilla_error list * uint64) result) 
+               CPSMonad.t)
+```
+
+For now, we are only concerned with inputs that Z3 can understand, namely _strings_, _integers_, and _boolean_ values. So, we define a `type z3Literal` to include only those, as seen below.
 ```
 type z3Literal =
   | String of string
   | Int of int_lit 
   | Uint of uint_lit
   | Bool of bool
+```
 
+```
 type z3Map =
   | KV of (z3Literal * z3Literal) list
   | TypesKV of typ * typ
