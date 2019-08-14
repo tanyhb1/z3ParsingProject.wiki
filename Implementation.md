@@ -87,3 +87,31 @@ let expr = Z3.Boolean.mk_and ctx [z; z'] in
 
 Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
 
+### Adding to SMT Solver
+
+To begin, we first initialize the Z3 context and solver:
+
+```
+let context = Z3.mk_context []
+let solver = Z3.Solver.mk_solver context None
+```
+
+Then, we parse the input file, and apply the above encoding and translations, receiving as output a list of Z3 expressions, which is convenient since the Z3 Solver accepts lists of Z3 expressions. 
+
+Now, to run the Z3 solver, we call
+```
+let () =
+    match Z3.Solver.check solver [] with
+    | UNSATISFIABLE -> Printf.printf "unsat\n"
+    | UNKNOWN -> Printf.printf "unknown"
+    | SATISFIABLE ->
+        match Z3.Solver.get_model solver with
+        | None -> ()
+        | Some model ->
+            Printf.printf "%s\n"
+                (Z3.Model.to_string model)
+```
+
+The solver, with all the Z3 expressions inputted, then checks for whether the corresponding logical formula is `UNSATISFIABLE`, `UNKNOWN`, or `SATISFIABLE`. If it is `SATISFIABLE`, it returns the model of the logical formula we previously input. Otherwise, we print an outcome message. 
+
+### Encoding of Maps/Options/etc.
