@@ -73,9 +73,9 @@ These `z3Statements` are then appended on as a list, so when we finish going thr
 
 ### Translating from `z3Statements` to actual Z3 expressions
 
-Finally, with this list of `z3Statements`, we can parse and represent them in a way that the Z3-OCaml bindings can understand. This is done via `z3unwrap`, a function that takes in `(stmt_list : z3Statements list) (ctx : context)` and returns a list of actual Z3 expressions. 
+Finally, with this list of `z3Statements`, we can parse and represent them in a way that the Z3-OCaml bindings can understand. This is done via `z3unwrap`, a function that takes in `(stmt_list : z3Statements list) (ctx : context)` and returns a list of actual Z3 expressions. The `context ctx` is used to initialize the environment of the Z3 solver, and will be explored later on. 
 
-For instance, consider the interpretation of an `IntStmt ((lhs : string), (rhs: exp))`. What we want to achieve is translating this `IntStmt` to a Z3 expression. To do so, we must use the Z3-OCaml bindings. Thus, we first declare a new variable `x = Z3.Arithmetic.Integer.mk_const_s ctx lhs`. Essentially, we are creating a new integer constant, whose name is the string `lhs`, and whose value is yet unknown. Then, we want to **assert** that this `x` is in fact the value inputted, namely `rhs`. This is done in the following lines of code 
+For now, consider the interpretation of an `IntStmt ((lhs : string), (rhs: exp))`. What we want to achieve is translating this `IntStmt` to a Z3 expression. To do so, we must use the Z3-OCaml bindings. Thus, we first declare a new variable `x = Z3.Arithmetic.Integer.mk_const_s ctx lhs`. Essentially, we are creating a new integer constant, whose name is the string `lhs`, and whose value is yet unknown. Then, we want to **assert** that this `x` is in fact the value inputted, namely `rhs`. This is done in the following lines of code 
 
 ```
 let y = Z3.Arithmetic.Integer.mk_numeral_i ctx (translate_int_lit_to_int i) in
