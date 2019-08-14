@@ -1,6 +1,6 @@
 # Implementation of Z3-Scilla parser
 
-### Intermediate Encoding
+### Intermediate Encoding & Types
 
 Scilla code is parsed to Z3 statements by encoding it to statements of an intermediary `type`.  Firstly, we consider an imperative subset of Scilla. Consider the literals used by Scilla's syntax, accessed in `src/lang/base/Syntax.ml`:
 
@@ -70,3 +70,19 @@ y
 The variables `a`, `x`, `t`, and `y`, are names given to the expression on the RHS. Our type `z3Statements` is defined such that the first element (a _string_) in `z3Statements` refers to the identifier given to the expression. The reason why we require such an identifier is because of how we are going to send Z3 statements to the Z3 SMT solver. Running the recursive helper function `translate`, on `let a = Int32 12 in ...`, we encode it as an `IntStmt "a" (... exp)`. Eventually, by recursively resolving the subsequent expressions, we know that this is `IntStmt "a" 12`. 
 
 These `z3Statements` are then appended on as a list, so when we finish going through the entire `.scilexp`, we have a list of `z3Statements` that can then be converted into a Z3 Solver-friendly format.
+
+### Adding statements to Z3 Solver
+
+Finally, with this list of `z3Statements`, we can parse and represent them in a way that the Z3-OCaml bindings can understand. This is done via `z3unwrap`, a function that takes in `(stmt_list : z3Statements list) (ctx : context)` and returns a list of actual Z3 expressions. 
+
+For instance, consider the interpretation of an `IntStmt ((lhs : string), (rhs: exp))`. What we want to achieve is translating this `IntStmt` to a Z3 expression. To do so, we must use the Z3-OCaml bindings. Thus, we first declare a new variable `x = Z3.Arithmetic.Integer.mk_const_s ctx lhs`. Essentially, we are creating a new integer constant, whose name is the string `lhs`, and whose value is yet unknown. Then, we want to **assert** that this `x` is in fact the value inputted, namely `rhs`. This is done in the following lines of code 
+
+```
+               let y = Z3.Arithmetic.Integer.mk_numeral_i ctx (translate_int_lit_to_int i)
+               in
+               let z = Z3.Arithmetic.mk_ge ctx x y in
+               let z' = Z3.Arithmetic.mk_le ctx x y in
+               let expr = Z3.Boolean.mk_and ctx [z; z'] in
+```
+
+Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
