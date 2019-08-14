@@ -55,3 +55,10 @@ type z3Statements =
 
 ```
 So far, basic functionality is available. For instance, primitive datatypes like strings, ints, maps, along with builtin functions can be parsed. Algebraic datatypes (ADT) such as Lists, Nats, Bools, Options are also available. However, user-defined ADTs and primitive datatypes like BNum, block addresses, have not yet been implemented.
+
+### How the encoding works
+Given a `test.scilexp`, we parse the expressions by unraveling variables and what they are bound to. For instance, consider the following example
+
+```
+
+```
