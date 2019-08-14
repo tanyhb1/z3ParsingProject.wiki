@@ -33,12 +33,14 @@ type z3Literal =
   | Uint of uint_lit
   | Bool of bool
 ```
-Maps are particularly tricky, so we encode them as another type `z3Map`. In Scilla, a `map` consists of `mtype * (literal, literal) Hashtbl.t`. The first element, `mtype`, refers to the types of the key-value pair encoded by `map`, while the second element `(literal, literal) Hashtbl.t` is a hashtable containing the key-value pairs. Thus, `z3Map` does the same, but with `z3Literal`s
+Maps are particularly tricky, so we encode them as another type `z3Map`. In Scilla, a `map` consists of `mtype * (literal, literal) Hashtbl.t`. The first element, `mtype`, refers to the types of the key-value pair encoded by `map`, while the second element `(literal, literal) Hashtbl.t` is a hashtable containing the key-value pairs. Thus, `z3Map` does the same, but with `z3Literal`. 
 ```
 type z3Map =
   | KV of (z3Literal * z3Literal) list
   | TypesKV of typ * typ
- 
+```
+Now, we can construct a Z3 statement. Essentially, these statements can then be sent, using the Z3-OCaml bindings (documentation available here: https://z3prover.github.io/api/html/ml/Z3.html), to the Z3 SMT solver itself.
+```
 type z3Statements =
   | StringStmt of string * z3Literal
   | IntStmt of string * z3Literal
