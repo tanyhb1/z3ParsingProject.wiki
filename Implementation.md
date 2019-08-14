@@ -85,7 +85,7 @@ let expr = Z3.Boolean.mk_and ctx [z; z'] in
 ...
 ```
 
-Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
+Where again, the bindings can be found at https://z3prover.github.io/api/html/ml/Z3.html. Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
 
 ### Adding to SMT Solver
 
