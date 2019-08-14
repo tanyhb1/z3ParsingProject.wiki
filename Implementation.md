@@ -78,11 +78,10 @@ Finally, with this list of `z3Statements`, we can parse and represent them in a 
 For instance, consider the interpretation of an `IntStmt ((lhs : string), (rhs: exp))`. What we want to achieve is translating this `IntStmt` to a Z3 expression. To do so, we must use the Z3-OCaml bindings. Thus, we first declare a new variable `x = Z3.Arithmetic.Integer.mk_const_s ctx lhs`. Essentially, we are creating a new integer constant, whose name is the string `lhs`, and whose value is yet unknown. Then, we want to **assert** that this `x` is in fact the value inputted, namely `rhs`. This is done in the following lines of code 
 
 ```
-               let y = Z3.Arithmetic.Integer.mk_numeral_i ctx (translate_int_lit_to_int i)
-               in
-               let z = Z3.Arithmetic.mk_ge ctx x y in
-               let z' = Z3.Arithmetic.mk_le ctx x y in
-               let expr = Z3.Boolean.mk_and ctx [z; z'] in
+let y = Z3.Arithmetic.Integer.mk_numeral_i ctx (translate_int_lit_to_int i) in
+let z = Z3.Arithmetic.mk_ge ctx x y in
+let z' = Z3.Arithmetic.mk_le ctx x y in
+let expr = Z3.Boolean.mk_and ctx [z; z'] in
 ```
 
 Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
