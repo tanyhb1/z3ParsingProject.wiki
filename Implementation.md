@@ -57,8 +57,14 @@ type z3Statements =
 So far, basic functionality is available. For instance, primitive datatypes like strings, ints, maps, along with builtin functions can be parsed. Algebraic datatypes (ADT) such as Lists, Nats, Bools, Options are also available. However, user-defined ADTs and primitive datatypes like BNum, block addresses, have not yet been implemented.
 
 ### How the encoding works
-Given a `test.scilexp`, we parse the expressions by unraveling variables and what they are bound to. For instance, consider the following example
+Given a `.scilexp`, we parse the expressions by unraveling variables and what they are bound to. For instance, consider the following example from `tests/eval/exp/good/option.scilexp`:
 
 ```
-
+let a = Int32 12 in
+let x = a in
+let t = True in
+let y = Some {Int32} x in
+y
 ```
+
+The variables `a`, `x`, `t`, and `y`, are names given to the expression on the RHS. Our type `z3Statements` is defined such that the first element (a _string_) refers to the identifier given to the expression. So, for `let a = Int32 12 in ...`, we encode it as an `IntStmt "a" (...)`. Eventually, by resolving the expression, we know that this is `IntStmt "a" 
