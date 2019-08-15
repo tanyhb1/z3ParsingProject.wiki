@@ -114,4 +114,4 @@ let () =
 
 The solver, with all the Z3 expressions inputted, then checks for whether the corresponding logical formula is `UNSATISFIABLE`, `UNKNOWN`, or `SATISFIABLE`. If it is `SATISFIABLE`, it returns the model of the logical formula we previously input. Otherwise, we print an outcome message. 
 
-### Encoding of Maps/Options/etc.
+### Encoding of ADTs (Options, etc.)
