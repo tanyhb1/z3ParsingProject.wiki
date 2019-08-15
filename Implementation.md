@@ -87,6 +87,9 @@ let expr = Z3.Boolean.mk_and ctx [z; z'] in
 
 Where again, the bindings can be found at https://z3prover.github.io/api/html/ml/Z3.html. Finally, we again append it on to the list, so the output of the function `z3unwrap` is simply a list of Z3 expressions.
 
+
+#### ADTs
+
 ### Adding to SMT Solver
 
 To begin, we first initialize the Z3 context and solver:
@@ -113,5 +116,3 @@ let () =
 ```
 
 The solver, with all the Z3 expressions inputted, then checks for whether the corresponding logical formula is `UNSATISFIABLE`, `UNKNOWN`, or `SATISFIABLE`. If it is `SATISFIABLE`, it returns the model of the logical formula we previously input. Otherwise, we print an outcome message. 
-
-### Encoding of ADTs (Options, etc.)
