@@ -91,7 +91,7 @@ Where again, the bindings can be found at https://z3prover.github.io/api/html/ml
 
 #### ADTs, etc.
 
-Similar unfolding as described above under Int/IntStmt. Encoding of `Options` still TBA.
+Similar unfolding as described above under Int/IntStmt. Encoding of `None` still TBA.
 
 ### Adding to SMT Solver
 
